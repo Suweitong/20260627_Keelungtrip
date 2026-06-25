@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基隆一日文化散策 × 音樂會之旅</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1E3A5F;     /* 深海藍 */
+            --bg: #F8F6F2;          /* 米白色 */
+            --surface: #ffffff;
+            --muted: #D9D4CC;        /* 暖灰色 */
+            --accent: #E78A4E;       /* 夕陽橘 */
+            --text: #2C3E50;
+            --text-light: #7F8C8D;
+            --border: rgba(0,0,0,0.05);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #8AB4F8;
+            --bg: #121212;
+            --surface: #1E1E1E;
+            --muted: #333333;
+            --accent: #F4A261;
+            --text: #E0E0E0;
+            --text-light: #A0A0A0;
+            --border: rgba(255,255,255,0.08);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Utilities & Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Theme Toggle */
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .theme-switch:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        header {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(rgba(30, 58, 95, 0.75), rgba(30, 58, 95, 0.4)), 
+                        url('https://images.unsplash.com/photo-1620121692029-d088224ddc74?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #ffffff;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            max-width: 90%;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: left;
+        }
+
+        .info-card span {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .info-card strong {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Section Global Layout */
+        section {
+            padding: 60px 20px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Visual Map Route */
+        .route-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .route-node {
+            background: var(--bg);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        .route-arrow {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Timeline Layout */
+        .timeline {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--muted);
+        }
+
+        .time-block {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 40px;
+        }
+
+        .time-badge {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 42px;
+            height: 42px;
+            background: var(--surface);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            z-index: 2;
+            box-shadow: var(--shadow);
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: calc(100% + 48px);
+            margin: -24px -24px 20px -24px;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-time {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(30, 58, 95, 0.08);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        [data-theme="dark"] .tag {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .card-meta {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .card-meta i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        .transit-card {
+            background: rgba(231, 138, 78, 0.08);
+            border: 1px dashed var(--accent);
+            padding: 15px 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+        }
+        .transit-card i {
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        /* Backup Section */
+        .backup-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* Table Transport Card */
+        .table-responsive {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Google Map Box Custom Call To Action */
+        .map-box {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 40px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .map-icon {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+        .map-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.4);
+            background: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 60px 20px;
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+        footer p {
+            max-width: 400px;
+            margin: 0 auto;
+            letter-spacing: 1px;
+            opacity: 0.85;
+        }
+
+        /* Media Queries for Desktop layout scaling */
+        @media (min-width: 768px) {
+            header h1 { font-size: 3.2rem; }
+            header p { font-size: 1.3rem; }
+            .info-grid { grid-template-columns: repeat(4, 1fr); max-width: 800px; }
+            section { padding: 90px 20px; }
+            .backup-container { grid-template-columns: repeat(2, 1fr); }
+            .card-img { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-switch" onclick="toggleTheme()" aria-label="切換深色模式">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <header>
+        <h1 class="fade-in">基隆一日文化散策<br>× 音樂會之旅</h1>
+        <p class="fade-in">從港口、人文書店、歷史建築到海港夕陽，最後以一場音樂會作為旅程的終點。</p>
+        <div class="info-grid fade-in">
+            <div class="info-card"><span>出發地</span><strong>桃園</strong></div>
+            <div class="info-card"><span>抵達基隆</span><strong>11:31</strong></div>
+            <div class="info-card"><span>音樂會</span><strong>19:00</strong></div>
+            <div class="info-card"><span>地點</span><strong>表演藝術中心</strong></div>
+        </div>
+    </header>
+
+    <!-- 行程總覽 -->
+    <section class="fade-in">
+        <h2 class="section-title">行程總覽</h2>
+        <div class="route-flow">
+            <span class="route-node">基隆車站</span> <span class="route-arrow">→</span>
+            <span class="route-node">天一香肉焿順</span> <span class="route-arrow">→</span>
+            <span class="route-node">鳶書店</span> <span class="route-arrow">→</span>
+            <span class="route-node">基隆故事館</span> <span class="route-arrow">→</span>
+            <span class="route-node">信二防空洞</span> <span class="route-arrow">→</span>
+            <span class="route-node">基隆要塞司令部</span> <span class="route-arrow">→</span>
+            <span class="route-node">正濱漁港彩色屋</span> <span class="route-arrow">→</span>
+            <span class="route-node">表演藝術中心</span>
+        </div>
+    </section>
+
+    <!-- 時間軸行程 -->
+    <section>
+        <h2 class="section-title fade-in">漫步港都時間軸</h2>
+        <div class="timeline">
+            
+            <!-- 11:31 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">11:31</div>
+                <div class="card">
+                    <div class="card-time">Arrival</div>
+                    <h3 class="card-title">抵達基隆車站</h3>
+                    <p style="color: var(--text-light)">搭乘區間車順暢抵達基隆，展開精彩的港都一日文青散策。</p>
+                </div>
+            </div>
+
+            <!-- 11:40 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">11:40</div>
+                <div class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80" alt="美食小吃">
+                    <div class="card-time">11:40 - 12:30 | 預估停留 50分</div>
+                    <h3 class="card-title">午餐｜天一香肉焿順</h3>
+                    <span class="tag">基隆在地老店</span>
+                    <div class="card-meta"><i class="fa-solid fa-star"></i><strong>推薦：</strong>肉焿、滷肉飯、油豆腐</div>
+                    <div class="card-meta"><i class="fa-solid fa-route"></i>從基隆車站步行約 10 分鐘</div>
+                    <p style="color: var(--text-light); font-size:0.9rem;">💡 備註：價格平價，翻桌率極高，現場不容易久候。</p>
+                </div>
+            </div>
+
+            <!-- 12:30 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">12:30</div>
+                <div class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80" alt="書店">
+                    <div class="card-time">12:30 - 13:15 | 預估停留 45分</div>
+                    <h3 class="card-title">遠見人文空間</h3>
+                    <span class="tag">獨立人文書店</span>
+                    <div class="card-meta"><i class="fa-solid fa-compass"></i><strong>特色：</strong>文創選物、人文書籍、地方文化深度探索</div>
+                    <div class="card-meta"><i class="fa-solid fa-route"></i>從天一香步行約 10 分鐘</div>
+                </div>
+            </div>
+
+            <!-- 13:20 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">13:20</div>
+                <div class="card">
+                    <div class="card-time">13:20 - 14:00 | 預估停留 40分</div>
+                    <h3 class="card-title">基隆故事館</h3>
+                    <span class="tag">地方文化館</span>
+                    <div class="card-meta"><i class="fa-solid fa-landmark"></i><strong>特色：</strong>港口歷史演進、基隆城市故事與在地文化展示</div>
+                    <div class="card-meta"><i class="fa-solid fa-route"></i>從遠見人文空間步行約 5 分鐘</div>
+                </div>
+            </div>
+
+            <!-- 14:05 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">14:05</div>
+                <div class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1507034589631-9433cc6bc453?auto=format&fit=crop&w=600&q=80" alt="遺跡防空洞">
+                    <div class="card-time">14:05 - 14:45 | 預估停留 40分</div>
+                    <h3 class="card-title">信二防空洞</h3>
+                    <span class="tag">歷史遺跡</span>
+                    <div class="card-meta"><i class="fa-solid fa-camera"></i><strong>特色：</strong>日治時期防空洞、神祕地下空間探訪、絕美攝影點</div>
+                    <div class="card-meta"><i class="fa-solid fa-route"></i>從基隆故事館步行約 10 分鐘</div>
+                </div>
+            </div>
+
+            <!-- Transit 公車 -->
+            <div class="transit-card fade-in">
+                <i class="fa-solid fa-bus animate-bus"></i>
+                <div>
+                    <strong>14:45 - 15:00 城市轉乘中</strong><br>
+                    從信二防空洞附近搭乘公車 <strong>101 / 102 / 103 / 104</strong>，於「天主堂站」下車，車程約10分鐘。下車後步行2分鐘即可抵達。
+                </div>
+            </div>
+
+            <!-- 15:00 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">15:00</div>
+                <div class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80" alt="歷史建築">
+                    <div class="card-time">15:00 - 16:00 | 預估停留 60分</div>
+                    <h3 class="card-title">基隆要塞司令部</h3>
+                    <span class="tag">歷史建築</span>
+                    <div class="card-meta"><i class="fa-solid fa-building-shield"></i><strong>特色：</strong>濃厚軍事歷史、文藝展覽空間、古典建築攝影</div>
+                </div>
+            </div>
+
+            <!-- Transit 步行 -->
+            <div class="transit-card fade-in">
+                <i class="fa-solid fa-person-walking"></i>
+                <div>
+                    <strong>16:00 - 16:20 浪漫海邊漫步</strong><br>
+                    步行約 20 分鐘前往正濱漁港彩色屋。沿途吹著舒適海風，欣賞優美的港區景色與歷史街區。
+                </div>
+            </div>
+
+            <!-- 16:20 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">16:20</div>
+                <div class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" alt="正濱漁港彩色屋">
+                    <div class="card-time">16:20 - 17:50 | 預估停留 1.5小時</div>
+                    <h3 class="card-title">正濱漁港彩色屋</h3>
+                    <span class="tag">海港景點</span>
+                    <div class="card-meta"><i class="fa-solid fa-palette"></i><strong>特色：</strong>夢幻彩色屋、經典漁港風景、海景落日散步、熱門打卡點</div>
+                    <p style="color: var(--accent); font-size:0.9rem; font-weight:500;">🌅 提示：此時段黃昏光線最柔和，為最佳拍照時間！</p>
+                </div>
+            </div>
+
+            <!-- Transit 回市區 -->
+            <div class="transit-card fade-in">
+                <i class="fa-solid fa-bus"></i>
+                <div>
+                    <strong>17:50 - 18:10 搭公車返市區</strong><br>
+                    搭乘 <strong>101 / 102 / 103 / 104</strong> 往市區方向。於「義二路口站」或「市政府站」下車。
+                </div>
+            </div>
+
+            <!-- 18:10 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">18:10</div>
+                <div class="card">
+                    <div class="card-time">18:10 - 18:30</div>
+                    <h3 class="card-title">前往音樂廳準備</h3>
+                    <div class="card-meta"><i class="fa-solid fa-clock"></i>下車步行約 5 分鐘，提早優雅入場</div>
+                    <p style="color: var(--text-light); font-size:0.9rem;">可利用此緩衝時間前往洗手間、稍作休息或購買開演前的飲料。</p>
+                </div>
+            </div>
+
+            <!-- 19:00 -->
+            <div class="time-block fade-in">
+                <div class="time-badge">19:00</div>
+                <div class="card" style="background: linear-gradient(145deg, var(--surface), rgba(231,138,78,0.05))">
+                    <div class="card-time" style="color:var(--accent)">Concert</div>
+                    <h3 class="card-title" style="color: var(--primary)"><i class="fa-solid fa-music"></i> 音樂會開始</h3>
+                    <p>旅程的最終章。在大氣的基隆表演藝術中心演藝廳裡，傾聽音符的流動。Enjoy the Music 🎶</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 備用行程區塊 -->
+    <section class="fade-in">
+        <h2 class="section-title">備用彈性方案</h2>
+        <div class="backup-container">
+            <div class="card">
+                <div class="card-time">方案 A | 提早完遊適用</div>
+                <h3 class="card-title" style="font-size:1.15rem;">官邸作客 Commander Cafe</h3>
+                <div class="card-meta"><i class="fa-solid fa-coffee"></i>老宅咖啡廳、歷史建築、優雅下午茶</div>
+                <p style="font-size:0.85rem; color:var(--text-light)">若基隆要塞司令部提早逛完，適合來這吹冷氣喝杯冰咖啡休息 30-45 分鐘。</p>
+            </div>
+            <div class="card">
+                <div class="card-time">方案 B | 空檔點心適用</div>
+                <h3 class="card-title" style="font-size:1.15rem;">橋頭臭豆腐</h3>
+                <div class="card-meta"><i class="fa-solid fa-utensils"></i>基隆超人氣在地臭豆腐名店</div>
+                <p style="font-size:0.85rem; color:var(--text-light)">若返回市區後離音樂會開演仍有空檔，適合作為止餓的美味小點心 (15-20分鐘)。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互動式 Google 地圖切換按鈕區塊 -->
+    <section class="fade-in">
+        <h2 class="section-title">港都探險地圖</h2>
+        <div class="map-box">
+            <div class="map-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3>開啟完整行程地圖</h3>
+            <p style="color: var(--text-light); font-size: 0.95rem; margin-top: 5px; max-width: 450px; margin-left: auto; margin-right: auto;">
+                已為您建立包含主行程與備用點（遠見人文空間、官邸作客、橋頭臭豆腐）共 10 個地點的完整清單。點擊下方按鈕將直接開啟 Google Maps 開始導航！
+            </p>
+            <a href="https://www.google.com/maps/dir/?api=1&origin=基隆車站&destination=基隆表演藝術中心&waypoints=天一香肉焿順|遠見人文空間|基隆故事館|信二防空洞|基隆要塞司令部|官邸作客+Commander+Cafe|正濱漁港彩色屋|橋頭臭豆腐基隆店&travelmode=walking" 
+               target="_blank" 
+               class="map-btn">
+                <i class="fa-solid fa-location-arrow"></i> 點我開啟 Google 地圖 (含10個景點)
+            </a>
+        </div>
+    </section>
+
+    <!-- 交通整理 -->
+    <section class="fade-in">
+        <h2 class="section-title">交通方式一覽</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>移動路段</th>
+                        <th>交通方式</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>基隆車站 → 天一香肉焿順</td><td><i class="fa-solid fa-walk"></i> 步行 (約10分)</td></tr>
+                    <tr><td>天一香肉焿順 → 遠見人文空間</td><td><i class="fa-solid fa-walk"></i> 步行 (約10分)</td></tr>
+                    <tr><td>遠見人文空間 → 基隆故事館</td><td><i class="fa-solid fa-walk"></i> 步行 (約5分)</td></tr>
+                    <tr><td>基隆故事館 → 信二防空洞</td><td><i class="fa-solid fa-walk"></i> 步行 (約10分)</td></tr>
+                    <tr><td>信二防空洞 → 要塞司令部</td><td><i class="fa-solid fa-bus"></i> 公車 101/102/103/104</td></tr>
+                    <tr><td>基隆要塞司令部 → 正濱漁港彩色屋</td><td><i class="fa-solid fa-walk"></i> 步行海風路線 (約20分)</td></tr>
+                    <tr><td>正濱漁港彩色屋 → 基隆市區</td><td><i class="fa-solid fa-bus"></i> 公車 101/102/103/104</td></tr>
+                    <tr><td>基隆市區 → 表演藝術中心</td><td><i class="fa-solid fa-walk"></i> 步行 (約5分)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>「在港口與書頁之間漫步，在夕陽與音樂之中收下這一天的回憶。」</p>
+    </footer>
+
+    <script>
+        // Scroll Animation (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const btnIcon = document.querySelector('.theme-switch i');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btnIcon.className = 'fa-solid fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btnIcon.className = 'fa-solid fa-sun';
+            }
+        }
+    </script>
+</body>
+</html>
